@@ -1,0 +1,17 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      note:
+        description: Optional deployment note
+        required: false
+        default: ""
+        type: string
+
+jobs:
+  deploy-prod:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: echo "Deployed to production: ${{ inputs.note }}"

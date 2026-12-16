@@ -1,0 +1,11 @@
+name: CI
+
+on:
+  pull_request:
+  merge_group:
+
+jobs:
+  ci-check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "CI passed"
